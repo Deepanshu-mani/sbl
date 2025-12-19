@@ -45,6 +45,51 @@ Ask questions about any website and get AI-powered answers through intelligent w
    - API: http://localhost:4000
    - Worker: Background processing
 
+## 🐳 Docker Setup
+
+### Quick Start with Docker
+
+1. **Set your Groq API key**
+
+   ```bash
+   export GROQ_API_KEY=your_key_here
+   ```
+
+2. **Start all services**
+
+   ```bash
+   docker-compose up -d
+   ```
+
+3. **Initialize database**
+
+   ```bash
+   docker-compose exec api sh -c "cd /app/packages/db && npx drizzle-kit push"
+   ```
+
+4. **Access the app**
+   - Frontend: http://localhost:3000
+   - API: http://localhost:4000
+
+### Docker Commands
+
+```bash
+# Start services
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+
+# Stop services
+docker-compose down
+
+# Rebuild after code changes
+docker-compose up -d --build
+
+# Remove all data
+docker-compose down -v
+```
+
 ## 🏗️ Architecture
 
 **Turborepo Monorepo** with:
@@ -71,6 +116,7 @@ Ask questions about any website and get AI-powered answers through intelligent w
 - **Scraping:** Playwright
 - **AI:** Groq (Llama3-8B)
 - **Monorepo:** Turborepo, pnpm workspaces
+- **Deployment:** Docker, docker-compose
 
 ## ✨ Features
 
@@ -80,6 +126,7 @@ Ask questions about any website and get AI-powered answers through intelligent w
 - 📊 Real-time status updates
 - 💾 PostgreSQL persistence
 - 🎨 Modern, responsive UI
+- 🐳 Docker containerization
 
 ## 📖 Usage
 
@@ -119,6 +166,7 @@ sbl/
 │   ├── db/           # Database layer
 │   ├── queue/        # Queue config
 │   └── scrapper/     # Web scraping
+├── docker-compose.yml
 └── .env.example      # Environment template
 ```
 
@@ -148,6 +196,11 @@ GROQ_API_KEY=your_key_here
 **Playwright errors?**
 
 - Run `npx playwright install`
+
+**Docker issues?**
+
+- Ensure Docker is running
+- Check logs: `docker-compose logs -f`
 
 ## 📝 License
 
