@@ -1,0 +1,28 @@
+{
+  "name": "@repo/queue",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./taskQueue": "./taskQueue.ts",
+    "./redis": "./redis.ts"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bullmq": "^5.66.1",
+    "dotenv": "^17.2.3",
+    "ioredis": "^5.8.2"
+  },
+  "devDependencies": {
+    "@types/ioredis": "^5.0.0",
+    "@types/node": "^22.10.5",
+    "typescript": "^5.9.3"
+  }
+}

@@ -16,5 +16,17 @@
   "packageManager": "pnpm@9.0.0",
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "@bull-board/api": "^6.15.0",
+    "@bull-board/express": "^6.15.0",
+    "@bull-board/ui": "^6.15.0",
+    "@google/generative-ai": "^0.24.1",
+    "@playwright/test": "^1.57.0",
+    "@redis/client": "^5.10.0",
+    "@types/pg": "^8.16.0",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.45.1",
+    "pg": "^8.16.3"
   }
 }

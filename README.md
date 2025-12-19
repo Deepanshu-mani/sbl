@@ -1,135 +1,154 @@
-# Turborepo starter
+# 🔍 AI-Powered Website Q&A
 
-This Turborepo starter is maintained by the Turborepo core team.
+Ask questions about any website and get AI-powered answers through intelligent web scraping.
 
-## Using this example
+## 🚀 Quick Start
 
-Run the following command:
+### Prerequisites
 
-```sh
-npx create-turbo@latest
+- Node.js >= 18
+- pnpm >= 9.0.0
+- PostgreSQL database
+- Redis server
+- Groq API key (free at [groq.com](https://groq.com))
+
+### Setup
+
+1. **Install dependencies**
+
+   ```bash
+   pnpm install
+   ```
+
+2. **Configure environment**
+
+   ```bash
+   cp .env.example .env
+   # Edit .env with your credentials
+   ```
+
+3. **Setup database**
+
+   ```bash
+   cd packages/db
+   pnpm db:push
+   ```
+
+4. **Start all services**
+
+   ```bash
+   pnpm dev
+   ```
+
+   This starts:
+   - Frontend: http://localhost:3000
+   - API: http://localhost:4000
+   - Worker: Background processing
+
+## 🏗️ Architecture
+
+**Turborepo Monorepo** with:
+
+### Apps
+
+- `apps/web` - Next.js 15 frontend with TanStack Query
+- `apps/api` - Express.js REST API
+- `apps/worker` - BullMQ background worker
+
+### Packages
+
+- `packages/db` - Drizzle ORM + PostgreSQL
+- `packages/queue` - BullMQ configuration
+- `packages/scrapper` - Playwright web scraping
+- `packages/ai` - Groq AI integration
+
+## 🛠️ Tech Stack
+
+- **Frontend:** Next.js 15, React 19, TanStack Query
+- **Backend:** Express.js, TypeScript
+- **Database:** PostgreSQL, Drizzle ORM
+- **Queue:** BullMQ, Redis
+- **Scraping:** Playwright
+- **AI:** Groq (Llama3-8B)
+- **Monorepo:** Turborepo, pnpm workspaces
+
+## ✨ Features
+
+- 🌐 Robust web scraping with 4-tier extraction strategy
+- 🤖 AI-powered answers using Groq's Llama3
+- ⚡ Async background processing with BullMQ
+- 📊 Real-time status updates
+- 💾 PostgreSQL persistence
+- 🎨 Modern, responsive UI
+
+## 📖 Usage
+
+1. Open http://localhost:3000
+2. Enter a website URL
+3. Ask a question about the website
+4. Submit and watch real-time processing
+5. Get your AI-generated answer
+
+## 🔧 Available Commands
+
+```bash
+pnpm dev          # Start all services
+pnpm build        # Build for production
+pnpm lint         # Lint all packages
+pnpm format       # Format code
 ```
 
-## What's inside?
+### Database Commands
 
-This Turborepo includes the following packages/apps:
-
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
+```bash
+cd packages/db
+pnpm db:push      # Push schema to database
+pnpm db:studio    # Open Drizzle Studio
 ```
 
-You can build a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+## 📁 Project Structure
 
 ```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+sbl/
+├── apps/
+│   ├── api/          # Express API
+│   ├── web/          # Next.js frontend
+│   └── worker/       # BullMQ worker
+├── packages/
+│   ├── ai/           # AI integration
+│   ├── db/           # Database layer
+│   ├── queue/        # Queue config
+│   └── scrapper/     # Web scraping
+└── .env.example      # Environment template
 ```
 
-### Develop
+## 🔒 Environment Variables
 
-To develop all apps and packages, run the following command:
+Required in `.env`:
 
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
+```env
+DATABASE_URL=postgresql://...
+REDIS_HOST=localhost
+REDIS_PORT=6379
+GROQ_API_KEY=your_key_here
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+## 🐛 Troubleshooting
 
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
+**Connection errors?**
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
+- Ensure PostgreSQL and Redis are running
+- Check your `.env` credentials
 
-### Remote Caching
+**Worker not processing?**
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+- Verify Redis connection
+- Check GROQ_API_KEY is valid
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+**Playwright errors?**
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+- Run `npx playwright install`
 
-```
-cd my-turborepo
+## 📝 License
 
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.com/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.com/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.com/docs/reference/configuration)
-- [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
+ISC

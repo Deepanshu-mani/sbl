@@ -1,102 +1,149 @@
-import Image, { type ImageProps } from "next/image";
-import { Button } from "@repo/ui/button";
-import styles from "./page.module.css";
+"use client";
 
-type Props = Omit<ImageProps, "src"> & {
-  srcLight: string;
-  srcDark: string;
-};
-
-const ThemeImage = (props: Props) => {
-  const { srcLight, srcDark, ...rest } = props;
-
-  return (
-    <>
-      <Image {...rest} src={srcLight} className="imgLight" />
-      <Image {...rest} src={srcDark} className="imgDark" />
-    </>
-  );
-};
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import "./styles.css";
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <ThemeImage
-          className={styles.logo}
-          srcLight="turborepo-dark.svg"
-          srcDark="turborepo-light.svg"
-          alt="Turborepo logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>apps/web/app/page.tsx</code>
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const [url, setUrl] = useState("");
+  const [question, setQuestion] = useState("");
+  const [errors, setErrors] = useState<{ url?: string; question?: string }>({});
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new/clone?demo-description=Learn+to+implement+a+monorepo+with+a+two+Next.js+sites+that+has+installed+three+local+packages.&demo-image=%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F4K8ZISWAzJ8X1504ca0zmC%2F0b21a1c6246add355e55816278ef54bc%2FBasic.png&demo-title=Monorepo+with+Turborepo&demo-url=https%3A%2F%2Fexamples-basic-web.vercel.sh%2F&from=templates&project-name=Monorepo+with+Turborepo&repository-name=monorepo-turborepo&repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fturborepo%2Ftree%2Fmain%2Fexamples%2Fbasic&root-directory=apps%2Fdocs&skippable-integrations=1&teamSlug=vercel&utm_source=create-turbo"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+  const mutation = useMutation({
+    mutationFn: async () => {
+      const res = await fetch("http://localhost:4000/tasks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url, question }),
+      });
+
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.error || "Failed to create task");
+      }
+
+      return res.json();
+    },
+    onSuccess: () => {
+      setUrl("");
+      setQuestion("");
+      setErrors({});
+    },
+  });
+
+  const validateForm = () => {
+    const newErrors: { url?: string; question?: string } = {};
+
+    if (!url) {
+      newErrors.url = "URL is required";
+    } else {
+      try {
+        new URL(url);
+      } catch {
+        newErrors.url = "Please enter a valid URL";
+      }
+    }
+
+    if (!question) {
+      newErrors.question = "Question is required";
+    } else if (question.length < 5) {
+      newErrors.question = "Question must be at least 5 characters";
+    } else if (question.length > 500) {
+      newErrors.question = "Question must be less than 500 characters";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (validateForm()) {
+      mutation.mutate();
+    }
+  };
+
+  return (
+    <div className="container">
+      <div className="card">
+        <h1 className="title">🔍 Website Q&A</h1>
+        <p className="subtitle">
+          Ask questions about any website and get AI-powered answers
+        </p>
+
+        <form onSubmit={handleSubmit} className="form">
+          <div className="form-group">
+            <label htmlFor="url" className="label">
+              Website URL
+            </label>
+            <input
+              id="url"
+              type="text"
+              placeholder="https://example.com"
+              value={url}
+              onChange={(e) => {
+                setUrl(e.target.value);
+                setErrors((prev) => ({ ...prev, url: undefined }));
+              }}
+              className={`input ${errors.url ? "input-error" : ""}`}
+              disabled={mutation.isPending}
             />
-            Deploy now
-          </a>
-          <a
-            href="https://turborepo.com/docs?utm_source"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
+            {errors.url && <span className="error-text">{errors.url}</span>}
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="question" className="label">
+              Your Question
+            </label>
+            <textarea
+              id="question"
+              placeholder="What would you like to know about this website?"
+              value={question}
+              onChange={(e) => {
+                setQuestion(e.target.value);
+                setErrors((prev) => ({ ...prev, question: undefined }));
+              }}
+              className={`textarea ${errors.question ? "input-error" : ""}`}
+              rows={4}
+              disabled={mutation.isPending}
+            />
+            {errors.question && (
+              <span className="error-text">{errors.question}</span>
+            )}
+            <span className="char-count">{question.length}/500 characters</span>
+          </div>
+
+          <button
+            type="submit"
+            className="button"
+            disabled={mutation.isPending}
           >
-            Read our docs
-          </a>
-        </div>
-        <Button appName="web" className={styles.secondary}>
-          Open alert
-        </Button>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://vercel.com/templates?search=turborepo&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://turborepo.com?utm_source=create-turbo"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to turborepo.com →
-        </a>
-      </footer>
+            {mutation.isPending ? (
+              <>
+                <span className="spinner"></span>
+                Processing...
+              </>
+            ) : (
+              "Submit Question"
+            )}
+          </button>
+
+          {mutation.isError && (
+            <div className="alert alert-error">
+              ❌ {mutation.error?.message || "Something went wrong"}
+            </div>
+          )}
+
+          {mutation.isSuccess && mutation.data && (
+            <div className="alert alert-success">
+              ✅ Task created successfully!{" "}
+              <a href={`/task/${mutation.data.id}`} className="link">
+                View Task →
+              </a>
+            </div>
+          )}
+        </form>
+      </div>
     </div>
   );
 }
