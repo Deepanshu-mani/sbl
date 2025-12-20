@@ -1,5 +1,7 @@
 # 🔍 AI-Powered Website Q&A
 
+> **[📺 Demo Video](https://www.loom.com/share/bf92ff3af87a45998810cbfc7dff97f8)** - See the application in action!
+
 Ask questions about any website and get AI-powered answers through intelligent web scraping.
 
 ## 🚀 Quick Start
@@ -10,7 +12,7 @@ Ask questions about any website and get AI-powered answers through intelligent w
 - pnpm >= 9.0.0
 - PostgreSQL database
 - Redis server
-- Groq API key (free at [groq.com](https://groq.com))
+- Google AI API key (free at [ai.google.dev](https://ai.google.dev))
 
 ### Setup
 
@@ -49,10 +51,10 @@ Ask questions about any website and get AI-powered answers through intelligent w
 
 ### Quick Start with Docker
 
-1. **Set your Groq API key**
+1. **Set your Google AI API key**
 
    ```bash
-   export GROQ_API_KEY=your_key_here
+   export GOOGLE_AI_API_KEY=your_key_here
    ```
 
 2. **Start all services**
@@ -105,7 +107,7 @@ docker-compose down -v
 - `packages/db` - Drizzle ORM + PostgreSQL
 - `packages/queue` - BullMQ configuration
 - `packages/scrapper` - Playwright web scraping
-- `packages/ai` - Groq AI integration
+- `packages/ai` - Google Gemini AI integration
 
 ## 🛠️ Tech Stack
 
@@ -114,14 +116,14 @@ docker-compose down -v
 - **Database:** PostgreSQL, Drizzle ORM
 - **Queue:** BullMQ, Redis
 - **Scraping:** Playwright
-- **AI:** Groq (Llama3-8B)
+- **AI:** Google Gemini (gemini-2.5-flash)
 - **Monorepo:** Turborepo, pnpm workspaces
 - **Deployment:** Docker, docker-compose
 
 ## ✨ Features
 
 - 🌐 Robust web scraping with 4-tier extraction strategy
-- 🤖 AI-powered answers using Groq's Llama3
+- 🤖 AI-powered answers using Google's Gemini 2.5 Flash
 - ⚡ Async background processing with BullMQ
 - 📊 Real-time status updates
 - 💾 PostgreSQL persistence
@@ -176,9 +178,8 @@ Required in `.env`:
 
 ```env
 DATABASE_URL=postgresql://...
-REDIS_HOST=localhost
-REDIS_PORT=6379
-GROQ_API_KEY=your_key_here
+REDIS_URL=rediss://...
+GOOGLE_AI_API_KEY=your_key_here
 ```
 
 ## 🐛 Troubleshooting
@@ -191,7 +192,7 @@ GROQ_API_KEY=your_key_here
 **Worker not processing?**
 
 - Verify Redis connection
-- Check GROQ_API_KEY is valid
+- Check GOOGLE_AI_API_KEY is valid
 
 **Playwright errors?**
 
